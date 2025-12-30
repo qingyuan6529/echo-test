@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <title>Echo</title>
+</head>
+<body>
+  <h3>Echo page</h3>
+  <pre id="out"></pre>
+  <script>
+    const url = new URL(window.location.href);
+    const params = Object.fromEntries(url.searchParams.entries());
+    document.getElementById("out").textContent =
+      "href:\n" + url.href + "\n\nparams:\n" + JSON.stringify(params, null, 2);
+  </script>
+</body>
+</html>
